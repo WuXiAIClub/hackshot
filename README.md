@@ -14,6 +14,10 @@
 Hackshot focuses on one workflow: **trace first, shoot second**. It has no
 social feed, no account system, no ads, and no tracking.
 
+Related repositories: **Native iOS mainline** — this repository; **Android
+Flutter legacy source release** —
+[`lia4u/hackshot-android-flutter`](https://github.com/lia4u/hackshot-android-flutter).
+
 Releases: GitHub Releases are coming soon. Until then, build from source with
 Xcode.
 
@@ -96,9 +100,9 @@ legal advice; consult counsel for commercial licensing questions.
 
 ```bash
 # 1. Clone the repository or your fork
-#    Suggested public slug: miaoshot/hackshot
+#    Public repository: lia4u/hackshot
 #    Replace the URL with your fork if needed.
-git clone https://github.com/miaoshot/hackshot.git
+git clone https://github.com/lia4u/hackshot.git
 cd hackshot
 
 # 2. Set up your signing team
