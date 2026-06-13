@@ -1,0 +1,64 @@
+# === Xcode ===
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata*/
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcscheme
+!default.xcscheme
+*.moved-aside
+
+# .xcodeproj 本身要纳入版本控制（Xcode Cloud workflow 配置时必须能在仓里直接看到 .xcodeproj）
+# project.yml 仍是单一真相源，改 project.yml 后跑 `xcodegen generate` 并把新的 .xcodeproj 一起 commit
+# 但内部的用户/工作区私有文件不要进
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+!project.yml
+
+# === Swift Package Manager ===
+.build/
+.swiftpm/
+Packages.resolved
+Package.resolved
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+
+# === CocoaPods (we don't use it, but just in case) ===
+Pods/
+Podfile.lock
+
+# === Fastlane ===
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# === macOS ===
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+
+# === Secrets / build-time injection ===
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+*.certSigningRequest
+.env
+.env.local
+ExportOptions.plist
+secrets/
+
+# Apple Team ID (per-developer, must not be committed)
+Configs/DeveloperTeam.xcconfig

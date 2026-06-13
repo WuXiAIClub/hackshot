@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/<OWNER>/<REPO>/security/advisories/new
+    about: Please do NOT open public issues for security problems. Use a private security advisory instead.
+  - name: 💬 Questions & discussion
+    url: https://github.com/<OWNER>/<REPO>/discussions
+    about: Have a question, want to brainstorm, or just want to share what you built? Start a discussion.

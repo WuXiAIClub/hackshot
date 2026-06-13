@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Pre-commit: 防止 project.yml vs Hackshot.xcodeproj/project.pbxproj 的
+# CURRENT_PROJECT_VERSION (build 号) 漂移。
+# 启用：git config core.hooksPath .githooks
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+yml="$repo_root/project.yml"
+pbx="$repo_root/Hackshot.xcodeproj/project.pbxproj"
+
+[[ -f "$yml" && -f "$pbx" ]] || exit 0
+
+yml_ver=$(grep -E '^[[:space:]]*CURRENT_PROJECT_VERSION:' "$yml" \
+  | head -1 | sed -E 's/.*:[[:space:]]*"?([0-9]+)"?.*/\1/')
+
+pbx_vers=$(grep -Eo 'CURRENT_PROJECT_VERSION = [0-9]+' "$pbx" \
+  | awk '{print $3}' | sort -u)
+
+if [[ -z "$yml_ver" || -z "$pbx_vers" ]]; then
+  echo "pre-commit: 无法提取 CURRENT_PROJECT_VERSION" >&2
+  exit 1
+fi
+
+# pbxproj 内所有值必须一致 且 等于 project.yml 的值
+expected="$yml_ver"
+mismatch=0
+while IFS= read -r v; do [[ "$v" == "$expected" ]] || mismatch=1; done <<< "$pbx_vers"
+
+if [[ "$mismatch" -ne 0 ]]; then
+  echo "❌ build 号漂移：project.yml=$yml_ver pbxproj=$(echo "$pbx_vers" | tr '\n' ',' | sed 's/,$//')"
+  echo "   修复：在 project.yml 改 CURRENT_PROJECT_VERSION 后跑 \`xcodegen generate\`"
+  exit 1
+fi
+echo "✅ build 号一致：$expected"

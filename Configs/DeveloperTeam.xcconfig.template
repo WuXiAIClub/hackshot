@@ -1,0 +1,18 @@
+// DeveloperTeam.xcconfig.template
+//
+// Copy this file to DeveloperTeam.xcconfig and fill in your own Apple Team ID.
+// DeveloperTeam.xcconfig is gitignored — your Team ID will NOT be committed.
+//
+// Quick setup:
+//
+//   cp Configs/DeveloperTeam.xcconfig.template Configs/DeveloperTeam.xcconfig
+//   # then edit Configs/DeveloperTeam.xcconfig and set DEVELOPMENT_TEAM
+//
+// To find your Team ID:
+//   Apple Developer Portal → Membership → Team ID
+//   (or: Xcode → Settings → Accounts → Team)
+//
+// A personal/free Apple ID also works for local on-device testing
+// (no paid Apple Developer membership required).
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE

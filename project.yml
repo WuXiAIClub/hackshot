@@ -1,0 +1,137 @@
+name: Hackshot
+options:
+  bundleIdPrefix: com.miaoshot
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+    # 版本号：MARKETING_VERSION 是面向用户的版本，CURRENT_PROJECT_VERSION 是 build 号，每次发版前 +1
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1067"
+    GENERATE_INFOPLIST_FILE: NO
+    # Xcode 16 "Update to recommended settings" — 写在 project.yml 里，避免 xcodegen generate 后丢失
+    # 1) Missing Localizability 静态检查（多语言项目推荐）
+    CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
+    # 2) String Catalog Symbol Generation（Xcode 16 新增）
+    STRING_CATALOG_GENERATE_SYMBOLS: YES
+
+packages:
+  Catalog:
+    path: Packages/Catalog
+  CameraKit:
+    path: Packages/CameraKit
+  OverlayKit:
+    path: Packages/OverlayKit
+  PoseAI:
+    path: Packages/PoseAI
+
+targets:
+  Hackshot:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    configFiles:
+      Debug: Configs/DeveloperTeam.xcconfig
+      Release: Configs/DeveloperTeam.xcconfig
+    sources:
+      - path: Hackshot
+        excludes:
+          - "Info.plist"
+          - "PrivacyInfo.xcprivacy"
+    resources:
+      # Assets.xcassets：asset catalog，必须单独声明（不能 folder reference）
+      - path: Hackshot/Resources/Assets.xcassets
+      # Localizable.xcstrings：单文件 string catalog
+      - path: Hackshot/Resources/Localizable.xcstrings
+      # InfoPlist.xcstrings：Info.plist 键的本地化（CFBundleDisplayName 等）。
+      # InfoPlist.xcstrings localizes CFBundleDisplayName: zh-Hans=描红相机 / en=MiaoHong Camera - Hack Shot.
+      - path: Hackshot/Resources/InfoPlist.xcstrings
+      # compositions/：用 folder reference（蓝色文件夹），保留子目录结构到 app bundle 根。
+      # 否则 XcodeGen 会把目录展开成单文件引用，所有 png/json 被平铺到 bundle 根，
+      # CatalogLoader 用 subdirectory: "compositions" 就找不到 catalog.json。
+      - path: Hackshot/Resources/compositions
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.miaoshot.hack
+        INFOPLIST_FILE: Hackshot/Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # DEVELOPMENT_TEAM is injected from Configs/DeveloperTeam.xcconfig
+        # (gitignored; see Configs/README.md for setup).
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+    dependencies:
+      - package: Catalog
+      - package: CameraKit
+      - package: OverlayKit
+      - package: PoseAI
+    info:
+      path: Hackshot/Info.plist
+      properties:
+        # Fallback display name in Chinese; actual on-device label is driven by InfoPlist.xcstrings per system locale.
+        CFBundleDisplayName: 描红相机
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+          UIImageName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: YES
+        UIStatusBarHidden: NO
+        UIViewControllerBasedStatusBarAppearance: YES
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: "Hackshot uses the camera to provide the live viewfinder, composition overlays and tracing references. / Hackshot 需要使用相机以提供实时构图与描红参考。"
+        NSPhotoLibraryAddUsageDescription: "Hackshot saves the photos you capture to your photo library. / Hackshot 需要保存拍摄的照片到相册。"
+        NSMotionUsageDescription: "Hackshot uses the accelerometer to detect device orientation and rotate on-screen text accordingly. / Hackshot 使用加速计判断设备方向，自动旋转 UI 文字。"
+        CFBundleLocalizations:
+          - zh-Hans
+          - en
+        CFBundleDevelopmentRegion: zh-Hans
+
+  HackshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - HackshotTests
+    dependencies:
+      - target: Hackshot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.miaoshot.hack.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Hackshot:
+    build:
+      targets:
+        Hackshot: all
+        HackshotTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HackshotTests
+    archive:
+      config: Release
+    profile:
+      config: Release
+    analyze:
+      config: Debug
