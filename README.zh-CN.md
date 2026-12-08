@@ -14,7 +14,7 @@ Hackshot 专注一个流程：**先描红、再拍照**。它没有信息流、�
 也没有追踪。
 
 相关仓库：**原生 iOS 主线** —— 本仓库；**Android Flutter 旧版源码发布** ——
-[`lia4u/hackshot-android-flutter`](https://github.com/lia4u/hackshot-android-flutter)。
+[`WuXiAIClub/hackshot-android-flutter`](https://github.com/WuXiAIClub/hackshot-android-flutter)。
 
 Releases：GitHub Releases 即将提供。在此之前，请按下方步骤用 Xcode 从源码构建。
 
@@ -88,9 +88,9 @@ OSI 标准开源项目**。
 
 ```bash
 # 1. Clone 仓库或你的 fork
-#    公开仓库：lia4u/hackshot
+#    公开仓库：WuXiAIClub/hackshot
 #    如果使用 fork，请替换成你自己的 URL。
-git clone https://github.com/lia4u/hackshot.git
+git clone https://github.com/WuXiAIClub/hackshot.git
 cd hackshot
 
 # 2. 配置签名 Team
